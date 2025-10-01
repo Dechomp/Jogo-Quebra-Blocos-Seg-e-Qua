@@ -105,3 +105,15 @@ movimentacao = (- teclaEsq + teclaDir) * velocidade
 //Por fim, iremos somar o valor de movimentacao ao valor de x
 
 x += movimentacao
+/*
+Para evitar que o player saia pelas laterais, iremos usar denovo -
+- a função place_meeting()
+*/
+//Se somando o player sai, então eu subtraio o valor anterior
+if place_meeting(x + movimentacao, y, objColisao){
+	x -= movimentacao
+}
+
+
+
+

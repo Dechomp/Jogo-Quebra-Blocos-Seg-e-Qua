@@ -5,8 +5,8 @@ Barra, asterisco, asterisco, barra para comentar em bloco
 
 /*
 Vamos uma variavel para a velocidade do nosso player
-Ela vai se chamar velocidade e vai rceber o valor de 3
-Pois quero que o player pixes por clique
+Ela vai se chamar velocidade e vai receber o valor de 3
+Pois quero que o player ande 3 pixes por clique
 */
 
 velocidade = 3
@@ -17,19 +17,19 @@ Mas agora eu quero criar uma variavel que armazene -
 Os problemas são que: 1 eu quero que esta variável, -
  - seja acessivel para todos os objetos -
  - (Para mostrar a quantidade de vida e de pontos)
-Para isso, usaremos o objeto globa
-Só que se criarmos a variavel do memso jeito - 
+Para isso, usaremos o objeto global
+Só que se criarmos a variavel do mesmo jeito - 
  -  do que a variavel velocidade
 Toda vez que o objeto - player for criado
 Ele vai substituir o valor que estava anteriormente
 Exemplo: caso a quantidade de vida atual - 
  - for 1 e recriarmos o player, a quantidade vai para 3
 Para isto teremos que usar uma função que verifica -
- - a existencia de uma variávbel global
+ - a existencia de uma variável global
 Então usaremos a função variable_global_exists()
 Mas vamos ver a descrição dela
-Para vermos as descrições das variaveis é só deixar -
- - o mouse da função 
+Para vermos as descrições das funções é só deixar -
+ - o mouse encima da função 
 Descrição da função:
 function variable_global_exists(name: String) -> Bool
 With this function you can check whether  -
@@ -52,7 +52,7 @@ Com esta função voce consegue checar se a variavel -
  Como o retorno que queremos da função é o false
  Teremos que usar algo que mude false para true  -
   e vice-versa
- Como podemos fazer isto? è só colocar um sinal de !
+ Como podemos fazer isto? è só colocar um sinal de "!"
  Antes do valor/condição, então como que ficaria -
  -  a estrura do if?
 */

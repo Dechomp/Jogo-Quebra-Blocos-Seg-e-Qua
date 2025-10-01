@@ -2,17 +2,17 @@
   "$GMSprite":"",
   "%Name":"sprBloco",
   "bboxMode":0,
-  "bbox_bottom":53,
+  "bbox_bottom":56,
   "bbox_left":0,
   "bbox_right":63,
-  "bbox_top":10,
+  "bbox_top":11,
   "collisionKind":4,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"","%Name":"4e185c51-7014-4f69-92c3-951928397c9a","name":"4e185c51-7014-4f69-92c3-951928397c9a","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"","%Name":"323e4fd0-e816-4709-a8b0-05ec4c24371d","name":"323e4fd0-e816-4709-a8b0-05ec4c24371d","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
@@ -71,8 +71,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"4e185c51-7014-4f69-92c3-951928397c9a","path":"sprites/sprBloco/sprBloco.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"87bbb34a-0b48-45ec-9a1c-96b5b0481eb7","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"323e4fd0-e816-4709-a8b0-05ec4c24371d","path":"sprites/sprBloco/sprBloco.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"76b1dd09-5f78-4f87-bb17-3f3f5bfe5579","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
