@@ -8,7 +8,7 @@ Utilizado o objetivo, vamo separar as plavras cheves: desenhar e texto
 Com isto em mente, podemos traduzir os nomes para os equivalentes em inglês
 desenhar fica draw e texto fica text
 Então, o padrão de criar funções independente do linguagem ulizada -
-é normear a função utilizando um vverbo e se tiver um completo, colocar -
+é normear a função utilizando um verbo e se tiver um completo, colocar -
 - depois
 Como desenhar é um verbo, podemos pesquisar por draw, e como queremos -
 - desenhar um texto, colocamos text após isto e vuala, achamos a função -
