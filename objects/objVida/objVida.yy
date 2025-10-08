@@ -30,7 +30,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"sprBola",
+    "path":"sprites/sprBola/sprBola.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }
