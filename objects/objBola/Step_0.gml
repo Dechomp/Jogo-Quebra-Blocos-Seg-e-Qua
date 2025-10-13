@@ -16,6 +16,9 @@ Mas, temos que fazer uma validação para isto, então vamos criar uma
 // Jeito "certo"
 //Então caso o jogo não esteja iniciado, iremos seguir o player
 //E esperar a tecla para cima ser apertada
+
+
+
 if !global.isStart{
 	x = objPlayer.x
 	y = objPlayer.y - 10
@@ -79,10 +82,7 @@ else{
 		direcaoVertical = 1
 	}
 	
-	//Com o objPlayer
-	if place_meeting(x, y + velocidade, objPlayer){
-		direcaoVertical = -1
-	}
+	
 	
 	//Começo da destruição dos blocos
 	/*
@@ -158,6 +158,7 @@ else{
 		
 		)
 		*/
+		
 		instance_destroy(blocoColidido)
 		
 		//E agora invertemos a direção
@@ -175,6 +176,20 @@ else{
 	//Colisão encima
 	if place_meeting(x, y - velocidade, objBloco){
 		blocoColidido = instance_place(x, y - velocidade, objBloco)
+		distancia = x - blocoColidido.x
+			
+			if distancia >= - 10 and distancia <= 10{
+				direcaoHorizontal = 0.2 * sign(distancia)
+			} 
+			else if distancia >= -20 and distancia <= 20{
+				direcaoHorizontal = 0.5 * sign(distancia)
+			}
+			else if distancia >= -30 and distancia <= 30{
+				direcaoHorizontal = 1 * sign(distancia)
+			}
+			else{
+				direcaoHorizontal = 1.2 * sign(distancia)
+			}
 		instance_destroy(blocoColidido)
 		direcaoVertical = 1
 	}
@@ -182,11 +197,102 @@ else{
 	//Colisão embaixo
 	if place_meeting(x, y + velocidade, objBloco){
 		blocoColidido = instance_place(x, y + velocidade, objBloco)
+		distancia = x - blocoColidido.x
+			
+		if distancia >= - 10 and distancia <= 10{
+			direcaoHorizontal = 0.2 * sign(distancia)
+		} 
+		else if distancia >= -20 and distancia <= 20{
+			direcaoHorizontal = 0.5 * sign(distancia)
+		}
+		else if distancia >= -30 and distancia <= 30{
+			direcaoHorizontal = 1 * sign(distancia)
+		}
+		else{
+			direcaoHorizontal = 1.2 * sign(distancia)
+		}
 		instance_destroy(blocoColidido)
 		direcaoVertical = -1
 	}
 	
 	//Lembrando que o padrão está seguindo os dizeres na colisão a esquerda 
+	
+	/*
+	O que são Regiões?
+	Regiões é uma forma de organizar o código, de modo que ajuda a identificar
+	Vários processos parecidos ou ralcionados em um mesmo lugar
+	A sintax é
+	#region (nome da região)
+	***************Código
+	#endregion
+	*/
+	#region Interação com o player
+		//Mandando a bola para cima
+		if place_meeting(x, y + velocidade, objPlayer){
+			direcaoVertical = -1
+			/*
+			Dentro do jogo, queremos que, quanto mais no centro, menos velocidade
+			na horizontal ele ganha, e quanto mais nas pontas, mais velocida na 
+			horizontal
+			Ou seja, como o x dos dos objetos já estão no meio dos sprites
+			E já sabemos que hoube colisão
+			Nós pegarmos o x dos dois e veremos se:
+			Caso a distancia entre os dois seja menos de 10 pixes, a direção
+			Horizontal vai ser bem pequena (0.2)
+			Caso seja uma distancia até 20, será média (0.5)
+			Caso seja entre 30 px, será normal (1)
+			Mais que isto, será alta (1.2)
+			
+			Para armazenar a distancia, usaremos uma variável 
+			*/
+			/*
+				Executamos e vimos que um dos erros, é sempre ir para a direita
+				Para corrigirmos isto, multiplicaremos o númerp vez a distancia
+				Assim, cobnseguiremos ver se a distancia está indo oara esquerda ou
+				direit, mas se apenas multiplicarmos, veremos que ela irá muito longe
+				Pois se só quisermos mudar a direção, basta apenas multiplicarmos por -1
+				se for na esquerda, mas para não aumentar a quantidade de código/ if e else
+				Usaremos uma fubção chamada sign
+				Descrição:
+				function sign(n: Real) -> Real
+				This function returns whether a number is positive, negative 
+				or neither and returns 1, -1, 0 respectively.
+				n The number to get the sign of.
+				
+				Tradução:
+				Função  sign(n: valor Real) retorno do tipo Real
+				Esta função retorna quando um numero é positivo, negativo ou nulo
+				e retorna 1, -1 e o repectivamente
+				m O número para pegar o sinal
+				
+				Ou seja, multiplicaremos o valor da drieção vezes o valor de função
+				sign usando a disancia como parametro
+			*/
+			
+			
+		
+			distancia = x - objPlayer.x
+			
+			if distancia >= - 10 and distancia <= 10{
+				direcaoHorizontal = 0.2 * sign(distancia)
+			} 
+			else if distancia >= -20 and distancia <= 20{
+				direcaoHorizontal = 0.5 * sign(distancia)
+			}
+			else if distancia >= -30 and distancia <= 30{
+				direcaoHorizontal = 1 * sign(distancia)
+			}
+			else{
+				direcaoHorizontal = 1.2 * sign(distancia)
+			}
+			
+			//Podemos fazer a mesma coisa com os blocos
+			//Para isto, é só copiar esta lógica e apenas trocas de objPlayer
+			//o id do bloco, e por enquanto apenas nas condições verticais dos blocos
+			
+		}
+	#endregion
+	
 }
 //No fim soma as direções em suas respectivas variáveis vezes
 //a velocidade

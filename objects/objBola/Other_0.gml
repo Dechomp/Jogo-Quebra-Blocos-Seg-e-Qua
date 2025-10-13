@@ -11,7 +11,19 @@ Nós queremos que toda vez que a bolnha saia da sala:
 Então, primeiro vamos começar pelo mais fácil, diminuir a 
 quantidade de vidas em 1
 */
-
+/*
+Percebemos que, funcionou a criação de bolas, só que ela destroi
+Todas e reinicia o jogo, para isto não acontecer, vamos criar 
+Uma variável para contar a quantidade de bolas na tela
+E enquanto houver bolas, deixaremos o jogo continuar
+Usaremos novamento o exit, ou seja, caso haja bolas, pularemos o 
+evento de destruição
+*/
+global.quantBolinhas --
+instance_create_layer(x, room_height - 32, "Instances", objDano)
+if global.quantBolinhas > 0{
+	exit
+}
 global.vidas--
 
 /*
@@ -84,9 +96,11 @@ global.isStart = false
 //A teoria é a mesma, só que desta vez, o x é o da bola
 //E o y vai ser a borda de baixo da tela
 
-instance_create_layer(x, room_height - 32, "Instances", objDano)
+
 //Mas como vocês viram, a animação fica infinita, então vamos
 //Configurar para ela desparecer depois de 2~3 segundos
 
 //Item 3 feito, e além de criar a nova bola, vamos apagar a antiga
 instance_destroy()
+
+

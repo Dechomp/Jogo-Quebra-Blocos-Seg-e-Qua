@@ -43,6 +43,24 @@ if place_meeting(x, y + 10, objPlayer){
 	direcaoVertical = 0
 	direcaoHorizontal = 0
 }
+else{
+	//Quando criarmos a bolinha pelo bloco
+	//Ela vai para uma direção aleatória
+	direcaoVertical = irandom_range(-1, 1)
+	direcaoHorizontal = irandom_range(-1, 1)
+	
+	//Uma chance em 3 de vir mais rapida e duas em 3 de ir
+	//para direita
+	if direcaoHorizontal == 0{
+		direcaoHorizontal = 1.2
+	}
+	
+	//Duas chance em três de iniciar indo para cima
+	if direcaoVertical == 0{
+		direcaoVertical = - 1
+	}
+	
+}
 /*
 E também queremos que toda vez que o player perca
 Seja criada uma bolinha acima do player
@@ -52,4 +70,12 @@ Seja criada uma bolinha acima do player
 //Se a variável não existir, inicia ela como false
 if ! variable_global_exists("isStart"){
 	global.isStart = false
+}
+
+//Contagem das bolinhas
+if variable_global_exists("quantBolinhas"){
+	global.quantBolinhas++
+}
+else{
+	global.quantBolinhas = 1
 }
