@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"gtpBlocos",
-    "path":"folders/Sprites/gtpBlocos.yy",
+    "name":"grpBlocos",
+    "path":"folders/Sprites/grpBlocos.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

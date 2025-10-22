@@ -1,3 +1,6 @@
+if global.isFimJogo{
+	exit
+}
 /*
 Agora, quando as vidas que o player tem forem menores ou iguais ao
 identifcador, ele contrá como vida usada, caso não, contará como

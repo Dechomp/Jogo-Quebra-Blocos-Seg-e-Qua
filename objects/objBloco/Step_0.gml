@@ -1,3 +1,7 @@
+if global.isFimJogo{
+	exit
+}
+
 //Assim que terminar criar, vamos descer todos os blocos até 
 //um chegar na posição que queiramos
 //E a validação vai ser, se não houver bloco nesta posição, continue descendo, e 

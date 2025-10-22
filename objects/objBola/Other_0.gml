@@ -1,3 +1,7 @@
+if global.isFimJogo{
+	exit
+}
+
 /*
 O outside room é ativado, toda vez que a instacia sai da sala
 Como nós só temos uma direção possivel para sair
@@ -21,9 +25,12 @@ evento de destruição
 */
 global.quantBolinhas --
 instance_create_layer(x, room_height - 32, "Instances", objDano)
+instance_destroy()
+
 if global.quantBolinhas > 0{
 	exit
 }
+
 global.vidas--
 
 /*
@@ -101,6 +108,6 @@ global.isStart = false
 //Configurar para ela desparecer depois de 2~3 segundos
 
 //Item 3 feito, e além de criar a nova bola, vamos apagar a antiga
-instance_destroy()
+
 
 

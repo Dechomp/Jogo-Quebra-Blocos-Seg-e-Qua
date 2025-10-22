@@ -1,3 +1,8 @@
+if global.isFimJogo{
+	exit
+}
+
+
 /*
 Primeiro, no inicio do jogo, a bola vai acompanhar o player
 Por enquanto, vamos apenas checar se as direções são iguais a zero
@@ -21,7 +26,7 @@ Mas, temos que fazer uma validação para isto, então vamos criar uma
 
 if !global.isStart{
 	x = objPlayer.x
-	y = objPlayer.y - 10
+	y = objPlayer.y - 20
 	direcaoVertical = 0
 	direcaoHorizontal = 0
 	if keyboard_check(vk_up) or keyboard_check(ord("W")){
@@ -71,15 +76,18 @@ else{
 	//Verificar a colisão na esquerda
 	if place_meeting(x - velocidade,y,objColisao){
 		direcaoHorizontal = 1
+		direcaoVertical = sign(direcaoVertical)
 	}
 	//Verificar a colisão na direita
 	if place_meeting(x + velocidade, y, objColisao){
 		direcaoHorizontal = - 1
+		direcaoVertical = sign(direcaoVertical)
 	}
 	
 	//Verificar colisão acima
 	if place_meeting(x, y - velocidade, objColisao){
 		direcaoVertical = 1
+		direcaoHorizontal = sign(direcaoHorizontal)
 	}
 	
 	
@@ -122,6 +130,55 @@ else{
 	Agora que sabemos usar tanto o place_meeting() quanto o instace_place(), agora vamois programar
 	a colisão com o objBloco, de dependendo de onde colidirmos, iremo spara a direção oposta
 	*/
+	//Colisão encima
+	if place_meeting(x, y - velocidade, objBloco){
+		blocoColidido = instance_place(x, y - velocidade, objBloco)
+		distancia = x - blocoColidido.x
+			
+			if distancia >= - 20 and distancia <= 20{
+				direcaoHorizontal = 0.2 * sign(distancia)
+				direcaoVertical = 1.8 
+			} 
+			else if distancia >= -40 and distancia <= 40{
+				direcaoHorizontal = 0.5 * sign(distancia)
+				direcaoVertical = 1.5 
+			}
+			else if distancia >= -60 and distancia <= 60{
+				direcaoHorizontal = 1 * sign(distancia)
+				direcaoVertical = 1 
+			}
+			else{
+				direcaoHorizontal = 1.2 * sign(distancia)
+				direcaoVertical = 0.8 
+			}
+		instance_destroy(blocoColidido)
+		//direcaoVertical = 1
+	}
+	
+	//Colisão embaixo
+	if place_meeting(x, y + velocidade, objBloco){
+		blocoColidido = instance_place(x, y + velocidade, objBloco)
+		distancia = x - blocoColidido.x
+			
+		if distancia >= - 20 and distancia <= 20{
+			direcaoHorizontal = 0.2 * sign(distancia)
+			direcaoVertical = -1.8
+		} 
+		else if distancia >= -40 and distancia <= 40{
+			direcaoHorizontal = 0.5 * sign(distancia)
+			direcaoVertical = -1.5
+		}
+		else if distancia >= -60 and distancia <= 60{
+			direcaoHorizontal = 1 * sign(distancia)
+			direcaoVertical = -1
+		}
+		else{
+			direcaoHorizontal = 1.2 * sign(distancia)
+			direcaoVertical = -0.8 
+		}
+		instance_destroy(blocoColidido)
+		//direcaoVertical = -1
+	}
 	
 	//Primeiro, checar onde aconteceu a colisão
 	//Colisão a esquerda
@@ -164,6 +221,7 @@ else{
 		//E agora invertemos a direção
 		//Como estavamos na esquerda, agora irá para direita
 		direcaoHorizontal = 1
+		direcaoVertical = sign(direcaoVertical)
 	}
 	
 	//Colisão na direita
@@ -171,49 +229,10 @@ else{
 		blocoColidido =  instance_place(x + velocidade, y, objBloco)
 		instance_destroy(blocoColidido)
 		direcaoHorizontal = - 1
+		direcaoVertical = sign(direcaoVertical)
 	}
 	
-	//Colisão encima
-	if place_meeting(x, y - velocidade, objBloco){
-		blocoColidido = instance_place(x, y - velocidade, objBloco)
-		distancia = x - blocoColidido.x
-			
-			if distancia >= - 10 and distancia <= 10{
-				direcaoHorizontal = 0.2 * sign(distancia)
-			} 
-			else if distancia >= -20 and distancia <= 20{
-				direcaoHorizontal = 0.5 * sign(distancia)
-			}
-			else if distancia >= -30 and distancia <= 30{
-				direcaoHorizontal = 1 * sign(distancia)
-			}
-			else{
-				direcaoHorizontal = 1.2 * sign(distancia)
-			}
-		instance_destroy(blocoColidido)
-		direcaoVertical = 1
-	}
 	
-	//Colisão embaixo
-	if place_meeting(x, y + velocidade, objBloco){
-		blocoColidido = instance_place(x, y + velocidade, objBloco)
-		distancia = x - blocoColidido.x
-			
-		if distancia >= - 10 and distancia <= 10{
-			direcaoHorizontal = 0.2 * sign(distancia)
-		} 
-		else if distancia >= -20 and distancia <= 20{
-			direcaoHorizontal = 0.5 * sign(distancia)
-		}
-		else if distancia >= -30 and distancia <= 30{
-			direcaoHorizontal = 1 * sign(distancia)
-		}
-		else{
-			direcaoHorizontal = 1.2 * sign(distancia)
-		}
-		instance_destroy(blocoColidido)
-		direcaoVertical = -1
-	}
 	
 	//Lembrando que o padrão está seguindo os dizeres na colisão a esquerda 
 	
@@ -229,7 +248,7 @@ else{
 	#region Interação com o player
 		//Mandando a bola para cima
 		if place_meeting(x, y + velocidade, objPlayer){
-			direcaoVertical = -1
+			//direcaoVertical = -1
 			/*
 			Dentro do jogo, queremos que, quanto mais no centro, menos velocidade
 			na horizontal ele ganha, e quanto mais nas pontas, mais velocida na 
@@ -273,17 +292,21 @@ else{
 		
 			distancia = x - objPlayer.x
 			
-			if distancia >= - 10 and distancia <= 10{
+			if distancia >= - 20 and distancia <= 20{
 				direcaoHorizontal = 0.2 * sign(distancia)
+				direcaoVertical = - 1.8
 			} 
-			else if distancia >= -20 and distancia <= 20{
+			else if distancia >= -40 and distancia <= 40{
 				direcaoHorizontal = 0.5 * sign(distancia)
+				direcaoVertical = - 1.5
 			}
-			else if distancia >= -30 and distancia <= 30{
+			else if distancia >= -60 and distancia <= 60{
 				direcaoHorizontal = 1 * sign(distancia)
+				direcaoVertical = - 1
 			}
 			else{
 				direcaoHorizontal = 1.2 * sign(distancia)
+				direcaoVertical = - 0.8
 			}
 			
 			//Podemos fazer a mesma coisa com os blocos

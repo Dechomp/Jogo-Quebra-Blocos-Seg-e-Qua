@@ -31,8 +31,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sprBola",
-    "path":"sprites/sprBola/sprBola.yy",
+    "name":"sprVidaCheia",
+    "path":"sprites/sprVidaCheia/sprVidaCheia.yy",
   },
   "spriteMaskId":null,
   "visible":true,

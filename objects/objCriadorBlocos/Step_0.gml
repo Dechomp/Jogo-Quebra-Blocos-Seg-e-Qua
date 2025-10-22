@@ -1,3 +1,6 @@
+if global.isFimJogo{
+	exit
+}
 //Região da criação dos blocos
 #region Criar Blocos
 	//Aqui usaremos assim que, a quantidade de blocos chegar a zero
