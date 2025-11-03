@@ -79,3 +79,7 @@ if variable_global_exists("quantBolinhas"){
 else{
 	global.quantBolinhas = 1
 }
+
+//Armazenamento das direções da bola
+direcaoVerticalArmazenada = 1
+direcaoHorizontalArmazenada = 1

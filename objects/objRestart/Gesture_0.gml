@@ -22,12 +22,18 @@ global.quantBolinhas = 0
 //A quantidade de vidas mostrada, iniciára vazia
 global.quantVidas = 0
 
+
+//Agora, também chamaremos a função de salvar o jogo
+salvarJogo()
+//Lembrando que passar o nome do arquivo não é obrigatório, pois já existe um nome padrão
+
+
 //Reiniciamos o jogo
 room_restart()
 
 
 //Professor, por que resetamos todas as variáveis, se vamos usar o rrom restart?
-//Pois, quando suam0os o rrom_restart, ele não apaga a existencia das variáveis globais
+//Pois, quando usamos o room_restart, ele não apaga a existencia das variáveis globais
 //Fazendo com que os nossos contaodres não voltem ao estado inicial
 
 //Por fim, escondemos as duas layers de morte

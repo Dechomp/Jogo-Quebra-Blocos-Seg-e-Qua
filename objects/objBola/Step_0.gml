@@ -73,22 +73,46 @@ else{
 	*/
 	
 	//Com o objColisao
+	//Verificar colisão acima
+	if place_meeting(x, y - velocidade, objColisao){
+		/*
+		Assim que acontecer, vamos verificar se o valor da direção armazenada é negativa, pois se for,
+		Receberemos o valor invertido, se não, receberemos o valor normal
+		*/
+		if sign(direcaoVerticalArmazenada) == -1{
+			direcaoVertical = direcaoVerticalArmazenada * -1
+		}
+		else{
+			direcaoVertical = direcaoVerticalArmazenada
+		}
+	}
+	
 	//Verificar a colisão na esquerda
 	if place_meeting(x - velocidade,y,objColisao){
-		direcaoHorizontal = 1
-		direcaoVertical = sign(direcaoVertical)
+		//Quando for na esquerda precisamos verificar se  a colisão armazenda é negativa, se sim, recebela
+		//vezes -1, se não, receb-la normal
+		
+		if sign(direcaoHorizontalArmazenada) == -1{
+			direcaoHorizontal = direcaoHorizontalArmazenada * -1
+		}
+		else{
+			direcaoHorizontal = direcaoHorizontalArmazenada
+		}
+		
 	}
 	//Verificar a colisão na direita
 	if place_meeting(x + velocidade, y, objColisao){
-		direcaoHorizontal = - 1
-		direcaoVertical = sign(direcaoVertical)
+		//Quando for na direita precisamos verificar se  a colisão armazenda é positiva, se sim, recebela
+		//vezes -1, se não, recebe-la normal
+		if sign(direcaoHorizontalArmazenada) == 1{
+			direcaoHorizontal = direcaoHorizontalArmazenada * -1
+		}
+		else{
+			direcaoHorizontal = direcaoHorizontalArmazenada
+		}
 	}
 	
-	//Verificar colisão acima
-	if place_meeting(x, y - velocidade, objColisao){
-		direcaoVertical = 1
-		direcaoHorizontal = sign(direcaoHorizontal)
-	}
+	
 	
 	
 	
@@ -128,29 +152,23 @@ else{
 	obj O objeto para checar a instancia dele 
 	
 	Agora que sabemos usar tanto o place_meeting() quanto o instace_place(), agora vamois programar
-	a colisão com o objBloco, de dependendo de onde colidirmos, iremo spara a direção oposta
+	a colisão com o objBloco, de dependendo de onde colidirmos, iremos para a direção oposta
 	*/
 	//Colisão encima
 	if place_meeting(x, y - velocidade, objBloco){
 		blocoColidido = instance_place(x, y - velocidade, objBloco)
-		distancia = x - blocoColidido.x
-			
-			if distancia >= - 20 and distancia <= 20{
-				direcaoHorizontal = 0.2 * sign(distancia)
-				direcaoVertical = 1.8 
-			} 
-			else if distancia >= -40 and distancia <= 40{
-				direcaoHorizontal = 0.5 * sign(distancia)
-				direcaoVertical = 1.5 
-			}
-			else if distancia >= -60 and distancia <= 60{
-				direcaoHorizontal = 1 * sign(distancia)
-				direcaoVertical = 1 
-			}
-			else{
-				direcaoHorizontal = 1.2 * sign(distancia)
-				direcaoVertical = 0.8 
-			}
+		
+		/*
+		Assim que acontecer, vamos verificar se o valor da direção armazenada é negativa, pois se for,
+		Receberemos o valor invertido, se não, receberemos o valor normal
+		*/
+		if sign(direcaoVerticalArmazenada) == -1{
+			direcaoVertical = direcaoVerticalArmazenada * -1
+		}
+		else{
+			direcaoVertical = direcaoVerticalArmazenada
+		}
+		
 		instance_destroy(blocoColidido)
 		//direcaoVertical = 1
 	}
@@ -158,24 +176,18 @@ else{
 	//Colisão embaixo
 	if place_meeting(x, y + velocidade, objBloco){
 		blocoColidido = instance_place(x, y + velocidade, objBloco)
-		distancia = x - blocoColidido.x
-			
-		if distancia >= - 20 and distancia <= 20{
-			direcaoHorizontal = 0.2 * sign(distancia)
-			direcaoVertical = -1.8
-		} 
-		else if distancia >= -40 and distancia <= 40{
-			direcaoHorizontal = 0.5 * sign(distancia)
-			direcaoVertical = -1.5
-		}
-		else if distancia >= -60 and distancia <= 60{
-			direcaoHorizontal = 1 * sign(distancia)
-			direcaoVertical = -1
+		
+		/*
+		Quando for embaixo , vamos verificar se o valor da direção armazenada é positiva, pois se for,
+		Receberemos o valor invertido, se não, receberemos o valor normal
+		*/
+		if sign(direcaoVerticalArmazenada) == 1{
+			direcaoVertical = direcaoVerticalArmazenada * -1
 		}
 		else{
-			direcaoHorizontal = 1.2 * sign(distancia)
-			direcaoVertical = -0.8 
+			direcaoVertical = direcaoVerticalArmazenada
 		}
+		
 		instance_destroy(blocoColidido)
 		//direcaoVertical = -1
 	}
@@ -218,18 +230,28 @@ else{
 		
 		instance_destroy(blocoColidido)
 		
-		//E agora invertemos a direção
-		//Como estavamos na esquerda, agora irá para direita
-		direcaoHorizontal = 1
-		direcaoVertical = sign(direcaoVertical)
+		//Quando for na esquerda precisamos verificar se  a colisão armazenda é negativa, se sim, recebela
+		//vezes -1, se não, receb-la normal
+		if sign(direcaoHorizontalArmazenada) == -1{
+			direcaoHorizontal = direcaoHorizontalArmazenada * -1
+		}
+		else{
+			direcaoHorizontal = direcaoHorizontalArmazenada
+		}
 	}
 	
 	//Colisão na direita
 	if place_meeting(x + velocidade,y, objBloco){
 		blocoColidido =  instance_place(x + velocidade, y, objBloco)
 		instance_destroy(blocoColidido)
-		direcaoHorizontal = - 1
-		direcaoVertical = sign(direcaoVertical)
+		//Quando for na direita precisamos verificar se  a colisão armazenda é positiva, se sim, recebela
+		//vezes -1, se não, recebe-la normal
+		if sign(direcaoHorizontalArmazenada) == 1{
+			direcaoHorizontal = direcaoHorizontalArmazenada * -1
+		}
+		else{
+			direcaoHorizontal = direcaoHorizontalArmazenada
+		}
 	}
 	
 	
@@ -312,6 +334,10 @@ else{
 			//Podemos fazer a mesma coisa com os blocos
 			//Para isto, é só copiar esta lógica e apenas trocas de objPlayer
 			//o id do bloco, e por enquanto apenas nas condições verticais dos blocos
+			
+			//Assim que calculou a direção, armazenaremos o valor
+			direcaoVerticalArmazenada = direcaoVertical
+			direcaoHorizontalArmazenada = direcaoHorizontal
 			
 		}
 	#endregion
